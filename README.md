@@ -25,7 +25,7 @@ A month after finishing IRONSPINE, I wanted to know how much I could still expla
 
 ### What I did well
 
-- **Verifying threat intelligence.** To clear up a colleague’s question about whether NovaBridge was affected, I compared [NovaBridge’s package records](evidence.md) with the [Cloud Security Alliance report](https://labs.cloudsecurityalliance.org/research/csa-research-note-teampcp-cicd-supply-chain-20260325-csa-sty/). NovaBridge had upgraded from `1.82.6` to `1.82.8`, one of the two compromised releases. I returned to the report later to check how the attackers used encryption.
+- **Researching a software supply chain attack.** A colleague questioned whether NovaBridge was affected. I checked [NovaBridge’s package records](evidence.md) against [Cloud Security Alliance’s TeamPCP report](https://labs.cloudsecurityalliance.org/research/csa-research-note-teampcp-cicd-supply-chain-20260325-csa-sty/). The update moved LiteLLM from `1.82.6` to `1.82.8`, one of the two versions the report identified as compromised. I returned to the report later to check how the attackers used encryption.
 - **Troubleshooting.** I caught the date filter that was hiding the package upgrade in Defender.
 - **Questioning the timeline.** I asked to see the seven minutes before the suspicious process started. That brought four earlier Python processes into view.
 - **Comparing normal and unusual activity.** I looked beyond connection counts and checked which destination was new on the day of the update.
@@ -36,7 +36,7 @@ A month after finishing IRONSPINE, I wanted to know how much I could still expla
 
 ### What I learned about Python — Startup files and Base64
 
-**If the update installed the file, why didn’t something happen right away?** I was new to Python. With AI coaching, I learned that installing a package can put a file like `litellm_init.pth` on disk. Later, when Python starts in that environment, it can run certain lines in the file automatically. That helped me understand how a routine software test could trigger code I wouldn’t expect it to run.
+**If the update installed the file, why didn’t something happen right away?** I was new to Python. [Semgrep’s analysis of the LiteLLM attack](https://semgrep.dev/blog/2026/the-teampcp-credential-infostealer-chain-attack-reaches-pythons-litellm/) described the same startup file I saw in the logs, `litellm_init.pth`. With AI coaching, I learned why that file mattered. When Python starts in the affected environment, it can run instructions from the file automatically, even if the test never uses LiteLLM directly.
 
 I also asked why we were searching for Base64. AI helped me read the command in two parts. `b64decode` turns encoded text back into bytes, and `exec` tells Python to run the result as code. The sample in the log decoded to just three dots (`...`). I could explain what the command was set up to do, but I couldn’t tell what the full code did or whether that startup file triggered it.
 
