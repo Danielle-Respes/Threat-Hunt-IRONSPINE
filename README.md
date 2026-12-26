@@ -3,15 +3,11 @@
 **Completed on time Nov 26, 2026 · 23/23 flags · 2,250/2,250 points**  
 **Guided second pass Dec 25, 2026 · LOG(N) Pacific Cyber Range**
 
-NovaBridge Analytics (novabridge.io), a mid-size data analytics company in this simulation, installed a compromised version of LiteLLM during a weekly update. LiteLLM connects its application to AI services. All six tests passed. A minute after deployment, the live application server showed the same unusual Python command as the build server.
+NovaBridge Analytics uses LiteLLM to connect its application to AI services. In this simulation, a weekly update installed a compromised version. I traced the same unusual Python command from testing to the live server.
 
 ## The Story So Far
 
-![A bug hides in a software delivery, passes inspection and draws attention when system activity spikes.](story.jpg)
-
-| Weekly update | Tests pass | Monitoring flags trouble |
-| --- | --- | --- |
-| LiteLLM 1.82.8 arrives. | A process started during testing tries to read cloud credentials. | Two Python processes make seven connections to an unexpected address. |
+![When a trusted AI update becomes a security risk. LiteLLM 1.82.8 passed six tests. A process tried to read cloud credentials. The live server showed suspicious activity 11 minutes 18 seconds after the package audit. Seven outbound connections and a customer export request did not prove data theft.](story.jpg)
 
 **Were records taken?** I found one request to export customer records among 235 database statements. The logs show neither what the database returned nor what crossed the network.
 
