@@ -3,7 +3,11 @@
 **Completed on time Nov 26, 2026 · 23/23 flags · 2,250/2,250 points**  
 **Guided second pass Dec 25, 2026 · LOG(N) Pacific Cyber Range**
 
-NovaBridge Analytics uses LiteLLM to connect its application to AI services. In this simulation, a weekly update installed a compromised version. I traced the same unusual Python command from testing to the live server.
+**How did a routine update pass all six tests and still put customer information at risk?**
+
+In this simulation, NovaBridge Analytics installed a compromised version of LiteLLM, the software that connects its application to AI services. When the live server began using more memory and processing power than usual, the team suspected repeated restarts.
+
+I followed the update from testing to the live server to find out what else could explain the spike, which accounts might be at risk and whether customer records left the company.
 
 ## The Story So Far
 
@@ -11,7 +15,7 @@ NovaBridge Analytics uses LiteLLM to connect its application to AI services. In 
 
 **Were records taken?** I found one request to export customer records among 235 database statements. The logs show neither what the database returned nor what crossed the network.
 
-**What caught it?** Monitoring flagged a spike in resource use. I found no evidence that a control stopped the connections. My first recommendation was to replace any credentials that may have been exposed during testing.
+**What made me question the restart explanation?** I found the same unusual Python command during testing and on the live server. During testing, a process it launched tried to read a file containing cloud account credentials.
 
 [Read the report · Leadership brief on page 1, IT findings on page 2](IRONSPINE.pdf) · [Review KQL, results and Defender screenshots](evidence.md)
 
