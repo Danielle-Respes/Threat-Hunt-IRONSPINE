@@ -23,17 +23,25 @@ Repeated restarts could explain the spike. What I wanted to understand was why t
 
 A month after finishing IRONSPINE, I wanted to know how much I could still explain. I asked my AI coach to hold back my previous answers and ask me one question at a time. I relied on AI to write the KQL, explain unfamiliar commands and help me interpret results. My goal was to get better at deciding what to check next and explaining why.
 
+### What I did well
+
+- **Troubleshooting.** I caught the date filter that was hiding the package upgrade in Defender.
+- **Questioning the timeline.** I asked to see the seven minutes before the suspicious process started. That brought four earlier Python processes into view.
+- **Comparing normal and unusual activity.** I looked beyond connection counts and checked which destination was new on the day of the update.
+
 ### Microsoft Defender and KQL — Search filters and missing results
 
 **I had 280 results and no idea where to start.** With help narrowing the search, I found the one pipeline entry that mentioned LiteLLM. Then I couldn’t find the upgrade in the package history. I’d left Defender set to the last 24 hours. When I changed it to 90 days, the upgrade appeared. That’s a troubleshooting step I’ll remember the next time a search comes back empty.
 
-### Python startup and Base64 — The seven-minute gap
+### What I learned about Python — Startup files and Base64
 
-**Why did seven minutes pass before the suspicious Python process appeared?** I had the timestamp, but I couldn’t explain how a startup file worked or why we were searching for Base64. I asked to see what ran in between. Four other Python processes had started during that gap.
+**If the update installed the file, why didn’t something happen right away?** I was new to Python. With AI coaching, I learned that installing a package can put a file like `litellm_init.pth` on disk. Later, when Python starts in that environment, it can run certain lines in the file automatically. That helped me understand how a routine software test could trigger code I wouldn’t expect it to run.
+
+I also asked why we were searching for Base64. AI helped me read the command in two parts. `b64decode` turns encoded text back into bytes, and `exec` tells Python to run the result as code. The sample in the log decoded to just three dots (`...`). I could explain what the command was set up to do, but I couldn’t tell what the full code did or whether that startup file triggered it.
 
 ### Defender process trees — Cloud credentials and least privilege
 
-Seeing Defender’s process tree helped. Process 3021 was a child of the test process and a parent to other processes. One of those tried to read cloud credentials. That brought me back to least privilege from Security+. Why would a software test need access to those keys? I still couldn’t tell whether Python had loaded that specific startup file.
+Seeing Defender’s process tree helped. Process 3021 was a child of the test process and a parent to other processes. One of those tried to read cloud credentials. That brought me back to least privilege from Security+. Why would a software test need access to those keys?
 
 ### Network analysis — Comparing port 443 traffic across three days
 
