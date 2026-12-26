@@ -17,7 +17,8 @@ Repeated restarts could explain the spike. What I wanted to understand was why t
 
 **What did the process records show?** The same unusual Python command appeared during testing and on the live server. The records don’t establish whether the Python startup file triggered it.
 
-[Read the report · Leadership brief on page 1, IT findings on page 2](IRONSPINE.pdf) · [Review KQL, results and Defender screenshots](evidence.md)
+**[Final Hunt Report](IRONSPINE.pdf)** · [KQL, results and Defender screenshots](evidence.md)  
+Executive summary · p. 1 &nbsp; | &nbsp; Investigation and recommendations · pp. 2–5 &nbsp; | &nbsp; Evidence · pp. 6–10
 
 ## Why I went back after earning all 23 flags
 
