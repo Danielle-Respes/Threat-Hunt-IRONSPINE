@@ -25,6 +25,7 @@ A month after finishing IRONSPINE, I wanted to know how much I could still expla
 
 ### What I did well
 
+- **Verifying threat intelligence.** To clear up a colleague’s question about whether NovaBridge was affected, I compared [NovaBridge’s package records](evidence.md) with the [Cloud Security Alliance report](https://labs.cloudsecurityalliance.org/research/csa-research-note-teampcp-cicd-supply-chain-20260325-csa-sty/). NovaBridge had upgraded from `1.82.6` to `1.82.8`, one of the two compromised releases. I returned to the report later to check how the attackers used encryption.
 - **Troubleshooting.** I caught the date filter that was hiding the package upgrade in Defender.
 - **Questioning the timeline.** I asked to see the seven minutes before the suspicious process started. That brought four earlier Python processes into view.
 - **Comparing normal and unusual activity.** I looked beyond connection counts and checked which destination was new on the day of the update.
